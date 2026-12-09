@@ -1299,6 +1299,10 @@ expect).  Use the `poke` mode to recover from this unexpected `setterm` behavior
       unsloth/Qwen3.8-Flash-Next-GGUF \
       --revision 38bb39ee97821de2c9009abb7e93950eec396e66 \
       --include 'UD-Q4_K_XL/*'
+
+  [user@ms-s1-max ~]$ hf download --local-dir models/qwen3.8-flash-next/ \
+      incoai/Qwen3.8-Flash-Next-DFlash2-GGUF \
+      Qwen3.8-Flash-Next-DFlash2-Q4_K_M.gguf
   ```
 
   Download `UD-Q4_K_XL` and `UD-Q8_K_XL` quants of
@@ -1374,7 +1378,7 @@ expect).  Use the `poke` mode to recover from this unexpected `setterm` behavior
       org.opencontainers.image.version:0.16.0]
   ```
 
-  Create the container and run the gufo server:
+  Create the container and run the gufo server with qwen3.8-27b:
 
   ```bash
   [user@ms-s1-max ~]$ podman run --rm --userns=keep-id:uid=1000,gid=100 \
@@ -1386,6 +1390,10 @@ expect).  Use the `poke` mode to recover from this unexpected `setterm` behavior
                           --speculative dflash2 \
                           --dflash-model /models/qwen3.8-27b/Qwen3.8-27B-DFlash2-Q4_K_M.gguf
   ```
+
+  Create the container and run the gufo server with qwen3.8-flash-next with
+  [mtp](../bin/run-gufo-qwen3.8-flash-next-q4-mtp.sh) or
+  [dflash2](../bin/run-gufo-qwen3.8-flash-next-q4-dflash2.sh).
 
   Check the server on the client side (desktop/laptop):
 
