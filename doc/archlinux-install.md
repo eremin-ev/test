@@ -1327,6 +1327,30 @@ expect).  Use the `poke` mode to recover from this unexpected `setterm` behavior
       Qwen3.8-27B-DFlash2-Q4_K_M.gguf
   ```
 
+  Download unsloth/Qwen4-35B-A3B-GGUF
+  - `UD-Q4_K_XL` and `UD-Q8_K_XL` quants of
+    [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main)
+  - mmproj-BF16.gguf of
+    [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/mmproj-BF16.gguf)
+  - `Q4_K_M` quant of DFlash2 (a draft model which runs inside a
+    speculative decoding server and drafts tokens for the target
+    model to verify) `Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf`
+    [gufo-org/Qwen4-35B-A3B-DFlash2-GGUF](https://huggingface.co/gufo-org/Qwen4-35B-A3B-DFlash2-GGUF):
+
+  ```bash
+  [user@ms-s1-max ~]$ hf download --local-dir models/qwen4-35b-a3b/ \
+      unsloth/Qwen4-35B-A3B-GGUF --include 'UD-Q4_K_XL/*'
+
+  [user@ms-s1-max ~]$ hf download --local-dir models/qwen4-35b-a3b/ \
+      unsloth/Qwen4-35B-A3B-GGUF --include 'UD-Q8_K_XL/*'
+
+  [user@ms-s1-max ~]$ hf download --local-dir models/qwen4-35b-a3b/ \
+      unsloth/Qwen4-35B-A3B-GGUF mmproj-BF16.gguf
+
+  [eremin@ms-s1-max ~]$ hf download --local-dir models/qwen4-35b-a3b/ \
+      gufo-org/Qwen4-35B-A3B-DFlash2-GGUF Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf
+  ```
+
   ```bash
   [user@ms-s1-max ~]$ sudo usermod -aG video,render <username>
   ```
